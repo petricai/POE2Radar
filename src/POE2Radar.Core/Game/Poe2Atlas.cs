@@ -24,9 +24,12 @@ public sealed class Poe2Atlas
 
     /// <summary>Archetype class derived from the code — drives "valuable map" filtering. (Per-node rolled
     /// content like a boss modifier isn't reachable; this is the map TYPE's inherent class.)</summary>
-    public static string Classify(string code)
+    public static string Classify(string code, IReadOnlyList<string>? resolvedContentTags = null)
     {
-        if (code == PlayerHideoutCode) return PlayerHideoutKind;
+        if (code == PlayerHideoutCode ||
+            code.StartsWith("Hideout", StringComparison.Ordinal) ||
+            resolvedContentTags?.Contains(PlayerHideoutKind, StringComparer.OrdinalIgnoreCase) == true)
+            return PlayerHideoutKind;
         if (code.StartsWith("Conquerors_Castle_", StringComparison.Ordinal)) return "Castle";
         // Jade Isles uses a Citadel-shaped internal ID but is an anomaly boss map (PR #21).
         if (code == "MapUberBoss_JadeCitadel") return "Boss";
@@ -280,7 +283,7 @@ public sealed class Poe2Atlas
                 else { resolved = ("", "", NoTags, default); allCached = false; } // budget spent — retried next call (not cached)
             }
             var kind = IsUsableRecruitmentOutpost(resolved.code, accessible, completed)
-                ? UsableOutpostKind : Classify(resolved.code);
+                ? UsableOutpostKind : Classify(resolved.code, resolved.content);
             var meta = resolved.meta;             // offline maps.json classification (type/group/tags); default when unmapped
             outNodes.Add(new AtlasNodeLive(el, id, content, state, biome, flags, 0, x, y, w, h, scale, visible, 0, gridX, gridY, resolved.map, resolved.code, resolved.content, accessible, completed, kind,
                 meta.Type ?? "", meta.Group ?? "", meta.Tags ?? NoTags));

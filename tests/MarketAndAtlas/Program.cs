@@ -40,6 +40,9 @@ Check(Poe2Atlas.IsUsableRecruitmentOutpost(Poe2Atlas.RecruitmentOutpostCode, tru
 Check(!Poe2Atlas.IsUsableRecruitmentOutpost(Poe2Atlas.RecruitmentOutpostCode, false, false), "Locked outpost");
 Check(!Poe2Atlas.IsUsableRecruitmentOutpost(Poe2Atlas.RecruitmentOutpostCode, true, true), "Consumed outpost");
 Check(Poe2Atlas.Classify("PlayerAtlasHideout") == Poe2Atlas.PlayerHideoutKind, "Player hideout");
+Check(Poe2Atlas.Classify("HideoutDivine") == Poe2Atlas.PlayerHideoutKind, "Hideout map code");
+Check(Poe2Atlas.Classify("MapUnknown", ["Player Hideout"]) == Poe2Atlas.PlayerHideoutKind,
+    "Player hideout content tag");
 Check(Poe2Atlas.Classify("PlayerAtlasHideoutInert") == "Normal", "Inert hideout excluded");
 var modResolver = MonsterModResolver.Shared;
 var modEntries = modResolver.BuildCatalog(["MonsterManaSiphonAura1", "MonsterNewPatchMod2"]);
